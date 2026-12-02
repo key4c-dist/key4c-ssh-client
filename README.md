@@ -15,28 +15,19 @@ Options:
 
 [Connect SSH Server]
   -h, --host value          host address (default: "", or $K4C_SSH_HOST)
+  --insecure-ignore-host-key
+                            skip SSH server host key verification (not recommended)
   -p, --port value          port number (default: "0", or $K4C_SSH_PORT)
   -s, --sftp                connect in SFTP mode
   -u, --user value          user account (default: "", or $K4C_SSH_USER)
 
 [Key4c Config]
-  -c, --config value        configuration file (default: "./config.json", or $K4C_SSH_CONFIG)
+  --change-password         change passphrase of an existing encrypted config file
+  -c, --config value        configuration file (default: "/home/jihoon_yang/.config/key4c-ssh/config.enc", or $K4C_SSH_CONFIG)
+  --encrypt-config          encrypt existing plaintext config file in-place
+  --init                    create or reconfigure encrypted config file interactively
 
 [Windows Options]
   -y, --height value        height(y) size (default: "24", or $WINDOWS_HEIGHT)
   -x, --width value         width(x) size (default: "80", or $WINDOWS_WIDTH)
-```
-
-### 1.1. configuration file(config.json)
-```json
-{
-  "key4c": {
-    "uuid": "<<KMS_UUID>>",
-    "apiKey": "<<KMS_API_KEY>>",
-    "kmsKeyId": "<<KMS_KEY_ID>>"
-  },
-  "appConfig": {
-    "logFile": "<<Your Log File>>"
-  }
-}
 ```
